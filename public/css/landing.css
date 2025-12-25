@@ -1,0 +1,364 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #141414, #070707);
+  color: #f5f5f5;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+  animation: grainAnim 1.2s infinite linear;
+  opacity: 0.08;
+  z-index: 3000;
+}
+
+@keyframes grainAnim {
+  0% { background-position: 0 0; }
+  100% { background-position: 100% 100%; }
+}
+
+.navbar {
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212,175,55,.15);
+  transition: background 0.5s;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: url('https://images.unsplash.com/photo-1603398938378-8dbe9b1f20de?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1;
+}
+
+.hero svg {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  fill: none;
+  stroke: #d4af37;
+  stroke-width: 2;
+  stroke-dasharray: 565;
+  stroke-dashoffset: 565;
+  z-index: 1;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 10;
+}
+
+.hero h1, .hero p, .hero a {
+  position: relative;
+  z-index: 15;
+  opacity: 1 !important;
+  color: #f5f5f5 !important;
+  visibility: visible !important;
+}
+
+.hero h1 {
+  color: #f5f5f5 !important;
+}
+
+.hero h1 span { 
+  color: #d4af37 !important; 
+}
+
+.hero p {
+  color: #f5f5f5 !important;
+}
+
+.section-padding { 
+  padding: 100px 0; 
+  position: relative;
+  z-index: 1;
+}
+
+#services {
+  position: relative;
+  z-index: 1;
+  visibility: visible !important;
+  display: block !important;
+}
+
+.service-card {
+  background: linear-gradient(180deg, #161616, #101010);
+  border-radius: 24px;
+  border: 1px solid rgba(212,175,55,.14);
+  transition: all .5s ease;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  visibility: visible !important;
+  display: flex !important;
+  flex-direction: column;
+  opacity: 1 !important;
+  height: 100%;
+  min-height: 400px;
+}
+
+.service-card h5 {
+  color: #f5f5f5 !important;
+  visibility: visible !important;
+}
+
+.service-card p {
+  color: #aaa !important;
+  visibility: visible !important;
+}
+
+#services h2 {
+  color: #f5f5f5 !important;
+  visibility: visible !important;
+}
+
+#services .text-secondary {
+  color: #aaa !important;
+  visibility: visible !important;
+}
+
+.service-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 24px 24px 0 0;
+  transition: transform 0.7s ease;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background-color: #1a1a1a;
+}
+
+.service-card:hover img {
+  transform: scale(1.08);
+}
+
+.price { color: #d4af37; font-size: 1.3rem; font-weight: 600; }
+
+.cta {
+  background: linear-gradient(135deg, #d4af37, #8c6b1f);
+  color: #000;
+  border-radius: 32px;
+  box-shadow: 0 40px 120px rgba(212,175,55,.45);
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+
+.cta:hover { transform: scale(1.05); }
+
+footer { background: #000; }
+
+.footer-section {
+  background: linear-gradient(180deg, #000, #0a0a0a);
+  border-top: 1px solid rgba(212,175,55,.2);
+  padding: 60px 0 30px;
+  position: relative;
+}
+
+.footer-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f5f5f5;
+  letter-spacing: 1px;
+}
+
+.footer-text {
+  color: #aaa;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.footer-heading {
+  color: #d4af37;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+  color: #aaa;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+  color: #d4af37;
+  transform: translateX(5px);
+}
+
+.footer-contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-contact li {
+  color: #aaa;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+}
+
+.footer-contact svg {
+  color: #d4af37;
+  flex-shrink: 0;
+}
+
+.footer-hours {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-hours li {
+  color: #aaa;
+  font-size: 0.9rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(212,175,55,.1);
+}
+
+.footer-hours li:last-child {
+  border-bottom: none;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(212,175,55,.3);
+  border-radius: 50%;
+  color: #d4af37;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.social-link:hover {
+  background: #d4af37;
+  color: #000;
+  border-color: #d4af37;
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(212,175,55,.1);
+}
+
+.footer-copyright {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.footer-link {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #d4af37;
+}
+
+.gold-line {
+  height: 2px;
+  width: 120px;
+  margin: 20px auto;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  background-size: 200% 100%;
+}
+
+.barber-card {
+  background: #0f0f0f;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(212,175,55,.18);
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+.barber-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: filter 0.6s ease;
+}
+
+.barber-card:hover img {
+  filter: grayscale(0%);
+}
+
+.barber-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 40px 90px rgba(212,175,55,.3);
+}
+
+.barber-info {
+  padding: 30px;
+}
+
+body.light-mode {
+  background: #f6f6f6;
+  color: #111;
+}
+
+body.light-mode .navbar {
+  background: rgba(255,255,255,.8);
+}
+

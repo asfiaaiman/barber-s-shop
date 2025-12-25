@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans:
+        Instrument Sans, ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    /* Custom Barber Shop Colors */
+    --color-chocolate-50: #f5ede6;
+    --color-chocolate-100: #e8d4c0;
+    --color-chocolate-200: #d4b89a;
+    --color-chocolate-300: #b8956d;
+    --color-chocolate-400: #9d7a4f;
+    --color-chocolate-500: #7b5f3f;
+    --color-chocolate-600: #654d33;
+    --color-chocolate-700: #4f3c28;
+    --color-chocolate-800: #3d2f1f;
+    --color-chocolate-900: #2a2117;
+    --color-chocolate-950: #1a130d;
+
+    --color-ash-gray-50: #f5f5f5;
+    --color-ash-gray-100: #e8e8e8;
+    --color-ash-gray-200: #d4d4d4;
+    --color-ash-gray-300: #b2b2b2;
+    --color-ash-gray-400: #8b8b8b;
+    --color-ash-gray-500: #6b6b6b;
+    --color-ash-gray-600: #555555;
+    --color-ash-gray-700: #404040;
+    --color-ash-gray-800: #2d2d2d;
+    --color-ash-gray-900: #1a1a1a;
+    --color-ash-gray-950: #0d0d0d;
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar-background);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+@layer utilities {
+    body,
+    html {
+        --font-sans:
+            'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+            'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+            'Noto Color Emoji';
+    }
+}
+
+:root {
+    /* Barber Shop Color Palette: Black, Gray, Chocolate, Ash Gray */
+    --background: #f5f5f5; /* Ash gray 50 */
+    --foreground: #1a1a1a; /* Ash gray 900 */
+    --card: #ffffff;
+    --card-foreground: #1a1a1a; /* Ash gray 900 */
+    --popover: #ffffff;
+    --popover-foreground: #1a1a1a; /* Ash gray 900 */
+    --primary: #7b5f3f; /* Chocolate 500 */
+    --primary-foreground: #f5f5f5; /* Ash gray 50 */
+    --secondary: #d4d4d4; /* Ash gray 200 */
+    --secondary-foreground: #1a1a1a; /* Ash gray 900 */
+    --muted: #e8e8e8; /* Ash gray 100 */
+    --muted-foreground: #6b6b6b; /* Ash gray 500 */
+    --accent: #654d33; /* Chocolate 600 */
+    --accent-foreground: #f5f5f5; /* Ash gray 50 */
+    --destructive: hsl(0 84.2% 60.2%);
+    --destructive-foreground: hsl(0 0% 98%);
+    --border: #b2b2b2; /* Ash gray 300 */
+    --input: #d4d4d4; /* Ash gray 200 */
+    --ring: #7b5f3f; /* Chocolate 500 */
+    --chart-1: #9d7a4f; /* Chocolate 400 */
+    --chart-2: #6b6b6b; /* Ash gray 500 */
+    --chart-3: #404040; /* Ash gray 700 */
+    --chart-4: #654d33; /* Chocolate 600 */
+    --chart-5: #8b8b8b; /* Ash gray 400 */
+    --radius: 0.5rem;
+    --sidebar-background: #e8e8e8; /* Ash gray 100 */
+    --sidebar-foreground: #2d2d2d; /* Ash gray 800 */
+    --sidebar-primary: #7b5f3f; /* Chocolate 500 */
+    --sidebar-primary-foreground: #f5f5f5; /* Ash gray 50 */
+    --sidebar-accent: #d4d4d4; /* Ash gray 200 */
+    --sidebar-accent-foreground: #2d2d2d; /* Ash gray 800 */
+    --sidebar-border: #b2b2b2; /* Ash gray 300 */
+    --sidebar-ring: #7b5f3f; /* Chocolate 500 */
+    --sidebar: #e8e8e8; /* Ash gray 100 */
+}
+
+.dark {
+    /* Dark mode: Deep blacks, grays, chocolate, and ash gray */
+    --background: #0d0d0d; /* Ash gray 950 */
+    --foreground: #e8e8e8; /* Ash gray 100 */
+    --card: #1a1a1a; /* Ash gray 900 */
+    --card-foreground: #e8e8e8; /* Ash gray 100 */
+    --popover: #1a1a1a; /* Ash gray 900 */
+    --popover-foreground: #e8e8e8; /* Ash gray 100 */
+    --primary: #b8956d; /* Chocolate 300 */
+    --primary-foreground: #0d0d0d; /* Ash gray 950 */
+    --secondary: #2d2d2d; /* Ash gray 800 */
+    --secondary-foreground: #e8e8e8; /* Ash gray 100 */
+    --muted: #2d2d2d; /* Ash gray 800 */
+    --muted-foreground: #b2b2b2; /* Ash gray 300 */
+    --accent: #9d7a4f; /* Chocolate 400 */
+    --accent-foreground: #e8e8e8; /* Ash gray 100 */
+    --destructive: hsl(0 84% 60%);
+    --destructive-foreground: hsl(0 0% 98%);
+    --border: #404040; /* Ash gray 700 */
+    --input: #2d2d2d; /* Ash gray 800 */
+    --ring: #b8956d; /* Chocolate 300 */
+    --chart-1: #d4b89a; /* Chocolate 200 */
+    --chart-2: #8b8b8b; /* Ash gray 400 */
+    --chart-3: #555555; /* Ash gray 600 */
+    --chart-4: #b8956d; /* Chocolate 300 */
+    --chart-5: #6b6b6b; /* Ash gray 500 */
+    --sidebar-background: #1a1a1a; /* Ash gray 900 */
+    --sidebar-foreground: #d4d4d4; /* Ash gray 200 */
+    --sidebar-primary: #b8956d; /* Chocolate 300 */
+    --sidebar-primary-foreground: #0d0d0d; /* Ash gray 950 */
+    --sidebar-accent: #2d2d2d; /* Ash gray 800 */
+    --sidebar-accent-foreground: #d4d4d4; /* Ash gray 200 */
+    --sidebar-border: #404040; /* Ash gray 700 */
+    --sidebar-ring: #b8956d; /* Chocolate 300 */
+    --sidebar: #1a1a1a; /* Ash gray 900 */
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
